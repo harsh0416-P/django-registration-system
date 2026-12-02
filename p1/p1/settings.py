@@ -10,10 +10,15 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
+
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -78,6 +83,10 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+MONGODB_URI = os.environ.get('MONGODB_URI') or 'mongodb://127.0.0.1:27017/'
+MONGODB_DATABASE = os.environ.get('MONGODB_DATABASE', 'student_registration')
+MONGODB_SERVER_SELECTION_TIMEOUT_MS = 5000
 
 
 # Password validation

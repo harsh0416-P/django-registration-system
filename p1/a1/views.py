@@ -1,6 +1,13 @@
-from django.shortcuts import render
+import logging
 
-from.forms import RegistrationForm
+from django.shortcuts import render
+from pymongo.errors import PyMongoError
+
+from .forms import RegistrationForm
+from .mongodb import save_student
+
+logger = logging.getLogger(__name__)
+
 
 def home(request):
     return render(request,'index.html')
@@ -17,7 +24,19 @@ def register(request):
             student['semester_display']=dict(
                 form.fields['semester'].choices
             )[student['semester']]
-            return render(request,'output.html',{'i':student})
+            try:
+                save_student(student)
+            except PyMongoError as error:
+                logger.error(
+                    'Could not save student registration to MongoDB (%s).',
+                    type(error).__name__,
+                )
+                form.add_error(
+                    None,
+                    'We could not save your registration right now. Please try again later.',
+                )
+            else:
+                return render(request,'output.html',{'i':student})
     else:
         form=RegistrationForm()
 
