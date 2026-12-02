@@ -15,3 +15,11 @@ def _students_collection():
 
 def save_student(student):
     return _students_collection().insert_one(student)
+
+
+def list_students():
+    return list(
+        _students_collection()
+        .find({}, {'_id': 0})
+        .sort('_id', 1)
+    )

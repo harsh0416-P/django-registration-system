@@ -1,3 +1,35 @@
 *{
     font-family: 'Courier New', Courier, monospace;
 }
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.students-table th,
+.students-table td {
+    padding: 0.65rem;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+.students-table th {
+    background: #f2f2f2;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.65rem 1rem;
+    text-decoration: none;
+}
+
+.button-primary {
+    color: #fff;
+    background: #2457a7;
+}

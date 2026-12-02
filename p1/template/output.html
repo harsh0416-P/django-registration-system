@@ -3,18 +3,38 @@
 {% block title %}Output Page{% endblock %}
 
 {% block content %}
-     <div>
-        <h2>Registration Successful</h2>
-        <div>
-            <h3>Student Details</h3>
-            <p>Name: {{i.name}} </p>
-            <p>Roll Number: {{i.roll_number}}  </p>
-            <p>Email: {{i.email}} </p>
-            <p>Phone: {{i.phone}}  </p>
-            <p>Department: {{i.department_display}} </p>
-            <p>Semester: {{i.semester_display}} </p>
-
-        </div>
-     </div>
-   
+<section>
+    <h2>Registration Successful</h2>
+    {% if display_error %}
+        <p role="alert">{{ display_error }}</p>
+    {% endif %}
+    <h3>Student Details</h3>
+    <div class="table-wrapper">
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Roll Number</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Semester</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{{ student.department_display }}</td>
+                        <td>{{ student.semester_display }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <a class="button button-primary" href="{% url 'register' %}">Add another student</a>
+</section>
 {% endblock %}

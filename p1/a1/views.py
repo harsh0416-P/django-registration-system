@@ -4,7 +4,7 @@ from django.shortcuts import render
 from pymongo.errors import PyMongoError
 
 from .forms import RegistrationForm
-from .mongodb import save_student
+from .mongodb import list_students, save_student
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +36,22 @@ def register(request):
                     'We could not save your registration right now. Please try again later.',
                 )
             else:
-                return render(request,'output.html',{'i':student})
+                try:
+                    students = list_students()
+                except PyMongoError as error:
+                    logger.error(
+                        'Student was saved but registrations could not be loaded from MongoDB (%s).',
+                        type(error).__name__,
+                    )
+                    return render(
+                        request,
+                        'output.html',
+                        {
+                            'students': [student],
+                            'display_error': 'Your student details were saved, but we could not load the other registrations right now.',
+                        },
+                    )
+                return render(request, 'output.html', {'students': students})
     else:
         form=RegistrationForm()
 
