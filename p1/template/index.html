@@ -1,0 +1,19 @@
+{% extends "Base.html" %}
+{% block title %}Home Page{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> STUDENT REGISTRATION</p>
+        <h1>A smoother start to your <span>semester.</span></h1>
+        <p class="hero-description">
+            Submit your student details in a few simple steps and review them right away.
+        </p>
+        <a class="button button-primary" href="{% url 'register' %}">
+            Start registration
+    </div>
+
+</section>
+</section>
+
+{% endblock  %}

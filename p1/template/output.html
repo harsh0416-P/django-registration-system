@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Output Page{% endblock %}
+
+{% block content %}
+     <div>
+        <h2>Registration Successful</h2>
+        <div>
+            <h3>Student Details</h3>
+            <p>Name: {{i.name}} </p>
+            <p>Roll Number: {{i.roll_number}}  </p>
+            <p>Email: {{i.email}} </p>
+            <p>Phone: {{i.phone}}  </p>
+            <p>Department: {{i.department_display}} </p>
+            <p>Semester: {{i.semester_display}} </p>
+
+        </div>
+     </div>
+   
+{% endblock %}
